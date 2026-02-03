@@ -1,0 +1,197 @@
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:Poppins, sans-serif;
+  background: radial-gradient(circle at top, #0f2027, #000);
+  color:#fff;
+  overflow-x:hidden;
+}
+
+header{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+header h1{
+  font-size:3rem;
+  letter-spacing:2px;
+  text-shadow:0 0 20px #00ffcc;
+}
+
+#typing{
+  margin-top:10px;
+  font-size:1.2rem;
+  color:#00ffcc;
+}
+
+.projects, .skills{
+  padding:80px 10%;
+}
+
+h2{
+  margin-bottom:30px;
+  color:#00ffcc;
+}
+
+.card{
+  background:rgba(255,255,255,0.05);
+  padding:20px;
+  border-radius:16px;
+  margin-bottom:20px;
+  transition:.4s;
+  backdrop-filter: blur(10px);
+}
+
+.card:hover{
+  transform: translateY(-10px) scale(1.02);
+  box-shadow:0 0 20px #00ffcc;
+}
+
+.card a{
+  color:#00ffcc;
+  text-decoration:none;
+}
+
+.skill{
+  margin-bottom:15px;
+}
+
+.bar{
+  width:100%;
+  height:8px;
+  background:#333;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.bar div{
+  height:100%;
+  background:#00ffcc;
+  width:0;
+  animation: load 2s forwards;
+}
+
+@keyframes load{
+  from{width:0;}
+}
+
+footer{
+  text-align:center;
+  padding:50px;
+}
+
+.btn{
+  padding:12px 30px;
+  border:1px solid #00ffcc;
+  color:#00ffcc;
+  text-decoration:none;
+  border-radius:30px;
+  transition:.3s;
+}
+
+.btn:hover{
+  background:#00ffcc;
+  color:#000;
+}
+/* 📱 موبايل */
+@media (max-width: 768px){
+  header h1{
+    font-size: 2rem;
+  }
+
+  #typing{
+    font-size: 1rem;
+  }
+
+  .projects, .skills{
+    padding: 50px 6%;
+  }
+
+  .card{
+    padding: 16px;
+  }
+}
+
+/* 📱 موبايل صغير جدًا */
+@media (max-width: 480px){
+  header{
+    padding: 0 16px;
+  }
+
+  header h1{
+    font-size: 1.7rem;
+  }
+
+  .btn{
+    padding: 10px 22px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 768px){
+  .card:hover{
+    transform: none;
+    box-shadow: none;
+  }
+}
+/* Floating Social Icons */
+.social-float{
+  position: fixed;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 9999;
+}
+
+.social-float a{
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(0,255,204,0.15);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: .3s ease;
+  box-shadow: 0 0 12px rgba(0,255,204,.4);
+}
+
+.social-float a:hover{
+  transform: translateX(-6px) scale(1.1);
+  box-shadow: 0 0 20px rgba(0,255,204,.9);
+}
+
+.social-float img{
+  width: 22px;
+  height: 22px;
+  filter: invert(1);
+}
+
+/* 📱 على الموبايل نخليها تحت */
+@media (max-width: 768px){
+  .social-float{
+    top: auto;
+    bottom: 16px;
+    right: 50%;
+    transform: translateX(50%);
+    flex-direction: row;
+  }
+
+  .social-float a:hover{
+    transform: scale(1.1);
+  }
+}
+.social-float a{
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%{ box-shadow: 0 0 10px rgba(0,255,204,.4); }
+  50%{ box-shadow: 0 0 22px rgba(0,255,204,.9); }
+  100%{ box-shadow: 0 0 10px rgba(0,255,204,.4); }
+}
